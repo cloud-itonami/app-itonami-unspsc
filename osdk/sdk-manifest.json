@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-unspsc-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiUnspsc",
+  "ontologySha256": "dcbd5a9a6d94f72e64513c74fdbd9d2d29c82f0e52315eac66155ee9c4eb26a7",
+  "ontologyMetadataSha256": "fac0b36df13d107a7ce1a71e7c1c1b39a2a7ed932446738e17d2bb3670b27c9f",
+  "sdkTreeSha256": "85dc193a07cf948618438b54d34febdff519dc157c1a36870657d01a0fd866dc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b8541e12304e48539fd105f101b2cc303f4c52c7388994aa796f1be5ecd79269"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9a3397640e752744b59e0786d177d9aa45f9c5d670bab7436a639ce5ec548d8b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8a7d87dead02a294c130961cc13047156bb37d02a9495a99023ca9f94b0d4591"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveDatomEntry.ts",
+      "sha256": "8ad93ceaa41004281627e43d6ce9b0b986de24826607890a7fbf0f7af33d369b"
+    },
+    {
+      "path": "sdk/ontology/actions/buildSegmentCapability.ts",
+      "sha256": "71a91083f48ca98b1215fe8d9daf59ef22cda4a63d104e2824146cbd1ff57d67"
+    },
+    {
+      "path": "sdk/ontology/actions/enrichTaxonomyNode.ts",
+      "sha256": "43ca7107977d67962eaea5563f40d4960ac1bbb840dba6399626ab52370fc0b0"
+    },
+    {
+      "path": "sdk/ontology/actions/generateFleetManifest.ts",
+      "sha256": "fd1e7bf0372292b1549fee097fd43a8a905fb6f031921fba00388f0b5a7bd91f"
+    },
+    {
+      "path": "sdk/ontology/actions/instantiateCommodityActor.ts",
+      "sha256": "18b9e625d86efcf25dc5524e19a57a12886dcd873228d50c656380400623c6cb"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bb607975f1ed23e3f931cf4f56e3f45510c725d1a5bdfee4276293b14b5fe547"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bea5d64e99289880b92376a71a176ac1e976f2bb4d617138a4019251576e8248"
+    },
+    {
+      "path": "sdk/ontology/objects/CommodityActor.ts",
+      "sha256": "81f895808db4619a8d45861d7eea02eda7e995b0489e5b6b455a406b635c829d"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomEntry.ts",
+      "sha256": "dd2a544caa44744085d4512faf1b2818a00afd78653c7c5d191ac7e08e62ffd4"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetManifest.ts",
+      "sha256": "e4507c8981adddfdf22e0124a0ff06475d13bece4f91fe7f19089a39590dcf1c"
+    },
+    {
+      "path": "sdk/ontology/objects/OrganismRuntime.ts",
+      "sha256": "6d834d1fec0806c5dc809054785a2a0df650e983754e13554561d5b0893f044b"
+    },
+    {
+      "path": "sdk/ontology/objects/SegmentCapability.ts",
+      "sha256": "2cb2a702e66b553a0752517676aa5234bbf594f98b51752bdcfa03a850c86919"
+    },
+    {
+      "path": "sdk/ontology/objects/TaxonomyNode.ts",
+      "sha256": "3554489c7b28cf6151d1dc01e6298b6e9fe4cd17a1baecde49ef81a867de18c5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
