@@ -17,36 +17,58 @@ import type {
 
 export namespace FleetManifest {
   export type PropertyKeys =
+    | 'actorCount'
+    | 'canonicalTargetId'
+    | 'checksum'
+    | 'coverageRatio'
     | 'createdAt'
-    | 'deployedActorCount'
     | 'egressPermitted'
     | 'entityId'
-    | 'excludedSegmentCodes'
     | 'executionMode'
-    | 'generatedTimestamp'
+    | 'generatedAt'
     | 'governanceStatus'
+    | 'isApproved'
     | 'manifestVersion'
-    | 'totalActorCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly manifestActors: CommodityActor.ObjectSet;
+    readonly coveredActors: CommodityActor.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'ActorCount'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly actorCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeployedActorCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly deployedActorCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Checksum'
+     */
+    readonly checksum: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,21 +84,15 @@ export namespace FleetManifest {
     /**
      *   property status: active
      *
-     *   display name: 'ExcludedSegmentCodes'
-     */
-    readonly excludedSegmentCodes: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedTimestamp'
+     *   display name: 'GeneratedAt'
      */
-    readonly generatedTimestamp: $PropType['timestamp'] | undefined;
+    readonly generatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +102,27 @@ export namespace FleetManifest {
     /**
      *   property status: active
      *
+     *   display name: 'IsApproved'
+     */
+    readonly isApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ManifestVersion'
      */
     readonly manifestVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalActorCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalActorCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface FleetManifest extends $ObjectTypeDefinition {
     strictProps: FleetManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FleetManifest';
-    description: 'A manifest describing the full fleet of 18,342 commodity actors, their capability assignments, and deployment status.';
+    description: 'A generated manifest describing the state and composition of a fleet of commodity actors, used for deployment and reconciliation.';
     displayName: 'Fleet Manifest';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface FleetManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifestActors: $ObjectMetadata.Link<CommodityActor, true>;
+      coveredActors: $ObjectMetadata.Link<CommodityActor, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +189,33 @@ export interface FleetManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'ActorCount'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      actorCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeployedActorCount'
+       *   display name: 'CanonicalTargetId'
        */
-      deployedActorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Checksum'
+       */
+      checksum: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,21 +231,15 @@ export interface FleetManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExcludedSegmentCodes'
-       */
-      excludedSegmentCodes: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedTimestamp'
+       *   display name: 'GeneratedAt'
        */
-      generatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +249,27 @@ export interface FleetManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsApproved'
+       */
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ManifestVersion'
        */
       manifestVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalActorCount'
+       *   display name: 'OntologyVerificationState'
        */
-      totalActorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

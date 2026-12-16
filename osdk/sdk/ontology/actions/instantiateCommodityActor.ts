@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace instantiateCommodityActor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    classCode: {
-      displayName: 'ClassCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -20,7 +20,7 @@ export namespace instantiateCommodityActor {
     commodityName: {
       displayName: 'CommodityName';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -47,12 +47,6 @@ export namespace instantiateCommodityActor {
       nullable: false;
       type: 'string';
     };
-    familyCode: {
-      displayName: 'FamilyCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -65,11 +59,35 @@ export namespace instantiateCommodityActor {
       nullable: true;
       type: 'boolean';
     };
-    segmentCode: {
-      displayName: 'SegmentCode';
+    lastEnrichedAt: {
+      displayName: 'LastEnrichedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    organismRuntimeRef: {
+      displayName: 'OrganismRuntimeRef';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    segmentLevel: {
+      displayName: 'SegmentLevel';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     unspscCode: {
       displayName: 'UnspscCode';
@@ -92,12 +110,12 @@ export namespace instantiateCommodityActor {
   };
 
   /**
-   * Creates a new commodity actor by injecting a per-code data table and segment-capability library into the kotodama organism runtime, marking it as living.
+   * Creates a new commodity actor instance for a given UNSPSC code by binding the kotodama organism runtime with the per-code data table and segment-capability library.
    */
   export interface Params {
-    readonly classCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly commodityName?: ActionParam.PrimitiveType<'string'> | null;
+    readonly commodityName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,13 +125,19 @@ export namespace instantiateCommodityActor {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly familyCode: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isLiving?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly segmentCode: ActionParam.PrimitiveType<'string'>;
+    readonly lastEnrichedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly organismRuntimeRef?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly segmentLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly unspscCode: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace instantiateCommodityActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new commodity actor by injecting a per-code data table and segment-capability library into the kotodama organism runtime, marking it as living.
+     * Creates a new commodity actor instance for a given UNSPSC code by binding the kotodama organism runtime with the per-code data table and segment-capability library.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: instantiateCommodityActor.Params,
@@ -140,22 +164,25 @@ export namespace instantiateCommodityActor {
 }
 
 /**
- * Creates a new commodity actor by injecting a per-code data table and segment-capability library into the kotodama organism runtime, marking it as living.
+ * Creates a new commodity actor instance for a given UNSPSC code by binding the kotodama organism runtime with the per-code data table and segment-capability library.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [classCode]
- * @param {ActionParam.PrimitiveType<"string">} [commodityName]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} commodityName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} familyCode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isLiving]
- * @param {ActionParam.PrimitiveType<"string">} segmentCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastEnrichedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [organismRuntimeRef]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} segmentLevel
  * @param {ActionParam.PrimitiveType<"string">} unspscCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace instantiateCommodityActor {
 export interface instantiateCommodityActor extends ActionDefinition<instantiateCommodityActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'instantiateCommodityActor';
-    description: 'Creates a new commodity actor by injecting a per-code data table and segment-capability library into the kotodama organism runtime, marking it as living.';
+    description: 'Creates a new commodity actor instance for a given UNSPSC code by binding the kotodama organism runtime with the per-code data table and segment-capability library.';
     displayName: 'Instantiate Commodity Actor';
     modifiedEntities: {
       CommodityActor: {

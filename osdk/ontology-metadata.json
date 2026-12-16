@@ -2,7 +2,7 @@
   "actionTypes": {
     "archive-datom-entry": {
       "apiName": "archive-datom-entry",
-      "description": "Retracts a Datom log entry by setting isValid to false, preserving the as-of history.",
+      "description": "Marks a datom entry as retracted (isValid=false) in the kotoba Datom log, preserving the as-of temporal history while deactivating the record.",
       "displayName": "Archive Datom Entry",
       "operations": [
         {
@@ -11,22 +11,22 @@
         }
       ],
       "parameters": {
-        "asOfTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AsOfTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "attribute": {
+        "attributeName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Attribute",
+          "displayName": "AttributeName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -127,6 +127,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "subjectDid": {
           "dataType": {
             "type": "string"
@@ -134,6 +152,15 @@
           "description": "",
           "displayName": "SubjectDid",
           "required": true,
+          "typeClasses": []
+        },
+        "txTime": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TxTime",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -154,12 +181,21 @@
           "required": true,
           "typeClasses": []
         },
-        "value": {
+        "valueDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Value",
+          "displayName": "ValueDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "valueType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValueType",
           "required": true,
           "typeClasses": []
         }
@@ -169,7 +205,7 @@
     },
     "build-segment-capability": {
       "apiName": "build-segment-capability",
-      "description": "Compiles or rebuilds the segment-capability library for a given UNSPSC segment, validating charter-clean compliance.",
+      "description": "Constructs or updates a segment-capability library entry for a given UNSPSC segment, defining the operations available to commodity actors in that segment.",
       "displayName": "Build Segment Capability",
       "operations": [
         {
@@ -178,21 +214,39 @@
         }
       ],
       "parameters": {
-        "buildTimestamp": {
+        "avgLatencyMs": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "BuildTimestamp",
+          "displayName": "AvgLatencyMs",
           "required": false,
           "typeClasses": []
         },
-        "capabilityNamespace": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CapabilityNamespace",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capabilityName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CapabilityName",
+          "required": true,
+          "typeClasses": []
+        },
+        "capabilityVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CapabilityVersion",
           "required": true,
           "typeClasses": []
         },
@@ -285,31 +339,49 @@
             }
           }
         },
-        "isBespoke": {
+        "invocationCount": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "IsBespoke",
+          "displayName": "InvocationCount",
           "required": false,
           "typeClasses": []
         },
-        "isCharterClean": {
+        "isEnabled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCharterClean",
+          "displayName": "IsEnabled",
           "required": true,
           "typeClasses": []
         },
-        "segmentCode": {
+        "lastInvokedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastInvokedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SegmentCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +408,7 @@
     },
     "enrich-taxonomy-node": {
       "apiName": "enrich-taxonomy-node",
-      "description": "Updates a taxonomy node with enriched metadata from the canonical UNSPSC taxonomy EDN resource.",
+      "description": "Applies the enrichment pipeline to a taxonomy node, updating its label, enrichment score, and enrichedAt timestamp based on the UNSPSC source catalog.",
       "displayName": "Enrich Taxonomy Node",
       "operations": [
         {
@@ -345,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -361,6 +442,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "enrichedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnrichedAt",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -452,6 +542,15 @@
           "required": true,
           "typeClasses": []
         },
+        "nodeLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeLabel",
+          "required": true,
+          "typeClasses": []
+        },
         "nodeLevel": {
           "dataType": {
             "type": "integer"
@@ -461,13 +560,13 @@
           "required": true,
           "typeClasses": []
         },
-        "nodeName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NodeName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "parentCode": {
@@ -476,6 +575,15 @@
           },
           "description": "",
           "displayName": "ParentCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +611,7 @@
     },
     "generate-fleet-manifest": {
       "apiName": "generate-fleet-manifest",
-      "description": "Generates a new fleet manifest enumerating all 18,342 commodity actors with their capability assignments and deployment status.",
+      "description": "Generates a new fleet manifest by scanning all living commodity actors, computing coverage ratio, and producing a deployment-ready manifest with checksum.",
       "displayName": "Generate Fleet Manifest",
       "operations": [
         {
@@ -512,21 +620,48 @@
         }
       ],
       "parameters": {
+        "actorCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActorCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checksum": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Checksum",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deployedActorCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DeployedActorCount",
           "required": true,
           "typeClasses": []
         },
@@ -546,15 +681,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "excludedSegmentCodes": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExcludedSegmentCodes",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -584,13 +710,13 @@
             }
           }
         },
-        "generatedTimestamp": {
+        "generatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GeneratedTimestamp",
-          "required": false,
+          "displayName": "GeneratedAt",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -628,6 +754,15 @@
             }
           }
         },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
         "manifestVersion": {
           "dataType": {
             "type": "string"
@@ -637,13 +772,22 @@
           "required": true,
           "typeClasses": []
         },
-        "totalActorCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalActorCount",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +814,7 @@
     },
     "instantiate-commodity-actor": {
       "apiName": "instantiate-commodity-actor",
-      "description": "Creates a new commodity actor by injecting a per-code data table and segment-capability library into the kotodama organism runtime, marking it as living.",
+      "description": "Creates a new commodity actor instance for a given UNSPSC code by binding the kotodama organism runtime with the per-code data table and segment-capability library.",
       "displayName": "Instantiate Commodity Actor",
       "operations": [
         {
@@ -679,12 +823,12 @@
         }
       ],
       "parameters": {
-        "classCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClassCode",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -694,7 +838,7 @@
           },
           "description": "",
           "displayName": "CommodityName",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -750,15 +894,6 @@
               }
             }
           }
-        },
-        "familyCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FamilyCode",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -804,12 +939,48 @@
           "required": false,
           "typeClasses": []
         },
-        "segmentCode": {
+        "lastEnrichedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastEnrichedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SegmentCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "organismRuntimeRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrganismRuntimeRef",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "segmentLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SegmentLevel",
           "required": true,
           "typeClasses": []
         },
@@ -847,117 +1018,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-unspsc under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CommodityActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,34 +1129,26 @@
       },
       "linkTypes": [
         {
-          "apiName": "actorCapabilities",
+          "apiName": "taxonomyNodes",
           "cardinality": "MANY",
-          "displayName": "actorCapabilities",
-          "linkTypeRid": "ri.CommodityActor.has-segment-capability.SegmentCapability",
-          "objectTypeApiName": "SegmentCapability",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "actorTaxonomyNodes",
-          "cardinality": "MANY",
-          "displayName": "actorTaxonomyNodes",
-          "linkTypeRid": "ri.CommodityActor.has-taxonomy-node.TaxonomyNode",
+          "displayName": "taxonomyNodes",
+          "linkTypeRid": "ri.CommodityActor.commodity-actor-has-taxonomy-node.TaxonomyNode",
           "objectTypeApiName": "TaxonomyNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "actorRuntimes",
+          "apiName": "segmentCapabilities",
           "cardinality": "MANY",
-          "displayName": "actorRuntimes",
-          "linkTypeRid": "ri.CommodityActor.runs-on-runtime.OrganismRuntime",
-          "objectTypeApiName": "OrganismRuntime",
+          "displayName": "segmentCapabilities",
+          "linkTypeRid": "ri.CommodityActor.commodity-actor-has-segment-capability.SegmentCapability",
+          "objectTypeApiName": "SegmentCapability",
           "status": "ACTIVE"
         },
         {
-          "apiName": "actorDatomEntries",
+          "apiName": "datomEntries",
           "cardinality": "MANY",
-          "displayName": "actorDatomEntries",
-          "linkTypeRid": "ri.CommodityActor.recorded-in-datom.DatomEntry",
+          "displayName": "datomEntries",
+          "linkTypeRid": "ri.CommodityActor.commodity-actor-has-datom-history.DatomEntry",
           "objectTypeApiName": "DatomEntry",
           "status": "ACTIVE"
         },
@@ -1002,8 +1157,35 @@
           "cardinality": "ONE",
           "displayName": "fleetManifests",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FleetManifest.lists-actor-in-fleet.CommodityActor",
+          "linkTypeRid": "ri.FleetManifest.fleet-manifest-covers-commodity-actors.CommodityActor",
           "objectTypeApiName": "FleetManifest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "organismRuntimes",
+          "cardinality": "ONE",
+          "displayName": "organismRuntimes",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OrganismRuntime.organism-runtime-hosts-commodity-actors.CommodityActor",
+          "objectTypeApiName": "OrganismRuntime",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.unspsc-commodity-actor-to-repository-anchor.CommodityActor",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.unspsc-commodity-actor-to-canonical-parent.CommodityActor",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1011,8 +1193,8 @@
         "aliases": [],
         "apiName": "CommodityActor",
         "datasources": [],
-        "description": "A single UNSPSC commodity actor — one of 18,342 living actors formed by injecting a per-code data table and segment-capability library into the kotodama organism runtime.",
-        "displayName": "UNSpsc Commodity Actor",
+        "description": "A concrete UNSPSC commodity actor — the generic kotodama organism runtime injected with a per-code data table and segment-capability library. Each of the 18,342 UNSPSC codes instan",
+        "displayName": "Commodity Actor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1021,12 +1203,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "classCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClassCode",
-            "rid": "ri.CommodityActor.classCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommodityActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1093,18 +1275,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "familyCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FamilyCode",
-            "rid": "ri.CommodityActor.familyCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1129,12 +1299,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "segmentCode": {
+          "lastEnrichedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastEnrichedAt",
+            "rid": "ri.CommodityActor.lastEnrichedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SegmentCode",
-            "rid": "ri.CommodityActor.segmentCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommodityActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organismRuntimeRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrganismRuntimeRef",
+            "rid": "ri.CommodityActor.organismRuntimeRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommodityActor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "segmentLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SegmentLevel",
+            "rid": "ri.CommodityActor.segmentLevel",
             "status": {
               "type": "active"
             },
@@ -1187,7 +1405,7 @@
     "DatomEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1196,11 +1414,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "datomSubjects",
+          "apiName": "commodityActors",
           "cardinality": "ONE",
-          "displayName": "datomSubjects",
+          "displayName": "commodityActors",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommodityActor.recorded-in-datom.DatomEntry",
+          "linkTypeRid": "ri.CommodityActor.commodity-actor-has-datom-history.DatomEntry",
           "objectTypeApiName": "CommodityActor",
           "status": "ACTIVE"
         }
@@ -1209,8 +1427,8 @@
         "aliases": [],
         "apiName": "DatomEntry",
         "datasources": [],
-        "description": "An immutable entry in the kotoba Datom log, recording as-of state for commodity actors and their capabilities.",
-        "displayName": "Kotoba Datom Log Entry",
+        "description": "A single datom (e/d/a/v/t) record in the kotoba Datom log, providing as-of temporal persistence for commodity actor state.",
+        "displayName": "Datom Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1219,24 +1437,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "asOfTimestamp": {
+          "attributeName": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AsOfTimestamp",
-            "rid": "ri.DatomEntry.asOfTimestamp",
+            "displayName": "AttributeName",
+            "rid": "ri.DatomEntry.attributeName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attribute": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Attribute",
-            "rid": "ri.DatomEntry.attribute",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1315,12 +1533,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "subjectDid": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SubjectDid",
             "rid": "ri.DatomEntry.subjectDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "txTime": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TxTime",
+            "rid": "ri.DatomEntry.txTime",
             "status": {
               "type": "active"
             },
@@ -1351,12 +1605,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "value": {
+          "valueDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Value",
-            "rid": "ri.DatomEntry.value",
+            "displayName": "ValueDigest",
+            "rid": "ri.DatomEntry.valueDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "valueType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValueType",
+            "rid": "ri.DatomEntry.valueType",
             "status": {
               "type": "active"
             },
@@ -1373,7 +1639,7 @@
     "FleetManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1382,10 +1648,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "manifestActors",
+          "apiName": "coveredActors",
           "cardinality": "MANY",
-          "displayName": "manifestActors",
-          "linkTypeRid": "ri.FleetManifest.lists-actor-in-fleet.CommodityActor",
+          "displayName": "coveredActors",
+          "linkTypeRid": "ri.FleetManifest.fleet-manifest-covers-commodity-actors.CommodityActor",
           "objectTypeApiName": "CommodityActor",
           "status": "ACTIVE"
         }
@@ -1394,7 +1660,7 @@
         "aliases": [],
         "apiName": "FleetManifest",
         "datasources": [],
-        "description": "A manifest describing the full fleet of 18,342 commodity actors, their capability assignments, and deployment status.",
+        "description": "A generated manifest describing the state and composition of a fleet of commodity actors, used for deployment and reconciliation.",
         "displayName": "Fleet Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -1404,24 +1670,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "actorCount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.FleetManifest.createdAt",
+            "displayName": "ActorCount",
+            "rid": "ri.FleetManifest.actorCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deployedActorCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "DeployedActorCount",
-            "rid": "ri.FleetManifest.deployedActorCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FleetManifest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checksum": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Checksum",
+            "rid": "ri.FleetManifest.checksum",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.FleetManifest.coverageRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FleetManifest.createdAt",
             "status": {
               "type": "active"
             },
@@ -1452,18 +1754,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "excludedSegmentCodes": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExcludedSegmentCodes",
-            "rid": "ri.FleetManifest.excludedSegmentCodes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1476,12 +1766,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedTimestamp": {
+          "generatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "GeneratedTimestamp",
-            "rid": "ri.FleetManifest.generatedTimestamp",
+            "displayName": "GeneratedAt",
+            "rid": "ri.FleetManifest.generatedAt",
             "status": {
               "type": "active"
             },
@@ -1500,6 +1790,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsApproved",
+            "rid": "ri.FleetManifest.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "manifestVersion": {
             "dataType": {
               "type": "string"
@@ -1512,12 +1814,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalActorCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TotalActorCount",
-            "rid": "ri.FleetManifest.totalActorCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FleetManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FleetManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1558,7 +1872,7 @@
     "OrganismRuntime": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1567,11 +1881,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "runtimeActors",
-          "cardinality": "ONE",
-          "displayName": "runtimeActors",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommodityActor.runs-on-runtime.OrganismRuntime",
+          "apiName": "hostedActors",
+          "cardinality": "MANY",
+          "displayName": "hostedActors",
+          "linkTypeRid": "ri.OrganismRuntime.organism-runtime-hosts-commodity-actors.CommodityActor",
           "objectTypeApiName": "CommodityActor",
           "status": "ACTIVE"
         }
@@ -1580,8 +1893,8 @@
         "aliases": [],
         "apiName": "OrganismRuntime",
         "datasources": [],
-        "description": "The generic organism runtime (life cycle, organism graph, ReAct loop) provided by com-junkawasaki/kotodama, injected with UNSPSC domain data.",
-        "displayName": "Kotodama Organism Runtime",
+        "description": "The generic kotodama organism runtime instance that provides life-cycle management, organism graph traversal, and ReAct reasoning for commodity actors.",
+        "displayName": "Organism Runtime",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1590,6 +1903,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeActorCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActiveActorCount",
+            "rid": "ri.OrganismRuntime.activeActorCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OrganismRuntime.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1650,48 +1987,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHeartbeat": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHeartbeat",
-            "rid": "ri.OrganismRuntime.lastHeartbeat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lifeState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LifeState",
-            "rid": "ri.OrganismRuntime.lifeState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "organismGraphNodeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OrganismGraphNodeId",
-            "rid": "ri.OrganismRuntime.organismGraphNodeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reactLoopEnabled": {
+          "isHealthy": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ReactLoopEnabled",
-            "rid": "ri.OrganismRuntime.reactLoopEnabled",
+            "displayName": "IsHealthy",
+            "rid": "ri.OrganismRuntime.isHealthy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastHeartbeatAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastHeartbeatAt",
+            "rid": "ri.OrganismRuntime.lastHeartbeatAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memoryPressure": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MemoryPressure",
+            "rid": "ri.OrganismRuntime.memoryPressure",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OrganismRuntime.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reactCycleCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ReactCycleCount",
+            "rid": "ri.OrganismRuntime.reactCycleCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OrganismRuntime.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1744,7 +2105,7 @@
     "SegmentCapability": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1753,11 +2114,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "capabilityActors",
+          "apiName": "commodityActors",
           "cardinality": "ONE",
-          "displayName": "capabilityActors",
+          "displayName": "commodityActors",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommodityActor.has-segment-capability.SegmentCapability",
+          "linkTypeRid": "ri.CommodityActor.commodity-actor-has-segment-capability.SegmentCapability",
           "objectTypeApiName": "CommodityActor",
           "status": "ACTIVE"
         }
@@ -1766,8 +2127,8 @@
         "aliases": [],
         "apiName": "SegmentCapability",
         "datasources": [],
-        "description": "A bespoke capability library for a UNSPSC segment (33 of 36 segments have bespoke libraries; 33/33 charter-clean; 15/20/46 excluded by domain rules).",
-        "displayName": "Segment Capability Library",
+        "description": "A capability entry in the segment-capability library that defines what operations a commodity actor can perform for its UNSPSC segment.",
+        "displayName": "Segment Capability",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1776,24 +2137,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildTimestamp": {
+          "avgLatencyMs": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "BuildTimestamp",
-            "rid": "ri.SegmentCapability.buildTimestamp",
+            "displayName": "AvgLatencyMs",
+            "rid": "ri.SegmentCapability.avgLatencyMs",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "capabilityNamespace": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CapabilityNamespace",
-            "rid": "ri.SegmentCapability.capabilityNamespace",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SegmentCapability.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capabilityName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CapabilityName",
+            "rid": "ri.SegmentCapability.capabilityName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capabilityVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CapabilityVersion",
+            "rid": "ri.SegmentCapability.capabilityVersion",
             "status": {
               "type": "active"
             },
@@ -1860,36 +2245,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBespoke": {
+          "invocationCount": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsBespoke",
-            "rid": "ri.SegmentCapability.isBespoke",
+            "displayName": "InvocationCount",
+            "rid": "ri.SegmentCapability.invocationCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCharterClean": {
+          "isEnabled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCharterClean",
-            "rid": "ri.SegmentCapability.isCharterClean",
+            "displayName": "IsEnabled",
+            "rid": "ri.SegmentCapability.isEnabled",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "segmentCode": {
+          "lastInvokedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastInvokedAt",
+            "rid": "ri.SegmentCapability.lastInvokedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SegmentCode",
-            "rid": "ri.SegmentCapability.segmentCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SegmentCapability.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SegmentCapability.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1930,7 +2339,7 @@
     "TaxonomyNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1939,11 +2348,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "taxonomyActors",
+          "apiName": "commodityActors",
           "cardinality": "ONE",
-          "displayName": "taxonomyActors",
+          "displayName": "commodityActors",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommodityActor.has-taxonomy-node.TaxonomyNode",
+          "linkTypeRid": "ri.CommodityActor.commodity-actor-has-taxonomy-node.TaxonomyNode",
           "objectTypeApiName": "CommodityActor",
           "status": "ACTIVE"
         }
@@ -1952,8 +2361,8 @@
         "aliases": [],
         "apiName": "TaxonomyNode",
         "datasources": [],
-        "description": "A node in the UNSPSC taxonomy tree — segment, family, class, or commodity — derived from the canonical taxonomy EDN resource.",
-        "displayName": "UNSpsc Taxonomy Node",
+        "description": "A node in the UNSPSC hierarchical taxonomy tree, representing a segment, class, class family, or class item with its metadata and parentage.",
+        "displayName": "Taxonomy Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1962,6 +2371,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TaxonomyNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1980,6 +2401,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TaxonomyNode.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enrichedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnrichedAt",
+            "rid": "ri.TaxonomyNode.enrichedAt",
             "status": {
               "type": "active"
             },
@@ -2046,6 +2479,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "nodeLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeLabel",
+            "rid": "ri.TaxonomyNode.nodeLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "nodeLevel": {
             "dataType": {
               "type": "integer"
@@ -2058,12 +2503,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeName",
-            "rid": "ri.TaxonomyNode.nodeName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TaxonomyNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2076,6 +2521,18 @@
             },
             "displayName": "ParentCode",
             "rid": "ri.TaxonomyNode.parentCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TaxonomyNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2569,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "unspscCommodityActorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "unspscCommodityActorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.unspsc-commodity-actor-to-repository-anchor.CommodityActor",
+          "objectTypeApiName": "CommodityActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "unspscCommodityActorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "unspscCommodityActorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.unspsc-commodity-actor-to-canonical-parent.CommodityActor",
+          "objectTypeApiName": "CommodityActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiUnspsc",
-    "description": "Models the 18,342 UNSPSC commodity actors as living organisms composed of the kotodama runtime, per-code data tables, and segment-capability libraries, governed by the kotoba Datom log.",
+    "description": "Models the 18,342 UNSPSC commodity actors as living organisms composed of taxonomy nodes, segment capabilities, datom history, and fleet manifests within the kotodama organism runtime.",
     "displayName": "UNSpsc Commodity Actor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-unspsc-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

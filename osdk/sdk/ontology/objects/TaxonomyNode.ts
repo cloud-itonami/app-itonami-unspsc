@@ -17,24 +17,34 @@ import type {
 
 export namespace TaxonomyNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enrichedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isLeaf'
     | 'nodeCode'
+    | 'nodeLabel'
     | 'nodeLevel'
-    | 'nodeName'
+    | 'ontologyVerificationState'
     | 'parentCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly taxonomyActors: $SingleLinkAccessor<CommodityActor>;
+    readonly commodityActors: $SingleLinkAccessor<CommodityActor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +57,12 @@ export namespace TaxonomyNode {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnrichedAt'
+     */
+    readonly enrichedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +96,33 @@ export namespace TaxonomyNode {
     /**
      *   property status: active
      *
+     *   display name: 'NodeLabel'
+     */
+    readonly nodeLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NodeLevel'
      */
     readonly nodeLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ParentCode'
      */
     readonly parentCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +165,8 @@ export interface TaxonomyNode extends $ObjectTypeDefinition {
     strictProps: TaxonomyNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TaxonomyNode';
-    description: 'A node in the UNSPSC taxonomy tree — segment, family, class, or commodity — derived from the canonical taxonomy EDN resource.';
-    displayName: 'UNSpsc Taxonomy Node';
+    description: 'A node in the UNSPSC hierarchical taxonomy tree, representing a segment, class, class family, or class item with its metadata and parentage.';
+    displayName: 'Taxonomy Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +174,24 @@ export interface TaxonomyNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      taxonomyActors: $ObjectMetadata.Link<CommodityActor, false>;
+      commodityActors: $ObjectMetadata.Link<CommodityActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +204,12 @@ export interface TaxonomyNode extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnrichedAt'
+       */
+      enrichedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +243,33 @@ export interface TaxonomyNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'NodeLabel'
+       */
+      nodeLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NodeLevel'
        */
       nodeLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeName'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ParentCode'
        */
       parentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,36 +17,40 @@ import type {
 
 export namespace DatomEntry {
   export type PropertyKeys =
-    | 'asOfTimestamp'
-    | 'attribute'
+    | 'attributeName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'subjectDid'
+    | 'txTime'
     | 'updatedAt'
     | 'validationDigest'
-    | 'value';
+    | 'valueDigest'
+    | 'valueType';
 
   export interface Links {
-    readonly datomSubjects: $SingleLinkAccessor<CommodityActor>;
+    readonly commodityActors: $SingleLinkAccessor<CommodityActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AsOfTimestamp'
+     *   display name: 'AttributeName'
      */
-    readonly asOfTimestamp: $PropType['timestamp'] | undefined;
+    readonly attributeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Attribute'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attribute: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +90,27 @@ export namespace DatomEntry {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SubjectDid'
      */
     readonly subjectDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TxTime'
+     */
+    readonly txTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +126,15 @@ export namespace DatomEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Value'
+     *   display name: 'ValueDigest'
      */
-    readonly value: $PropType['string'] | undefined;
+    readonly valueDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValueType'
+     */
+    readonly valueType: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +165,8 @@ export interface DatomEntry extends $ObjectTypeDefinition {
     strictProps: DatomEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomEntry';
-    description: 'An immutable entry in the kotoba Datom log, recording as-of state for commodity actors and their capabilities.';
-    displayName: 'Kotoba Datom Log Entry';
+    description: 'A single datom (e/d/a/v/t) record in the kotoba Datom log, providing as-of temporal persistence for commodity actor state.';
+    displayName: 'Datom Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +174,13 @@ export interface DatomEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      datomSubjects: $ObjectMetadata.Link<CommodityActor, false>;
+      commodityActors: $ObjectMetadata.Link<CommodityActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +189,15 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AsOfTimestamp'
+       *   display name: 'AttributeName'
        */
-      asOfTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attributeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Attribute'
+       *   display name: 'CanonicalTargetId'
        */
-      attribute: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +237,27 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SubjectDid'
        */
       subjectDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TxTime'
+       */
+      txTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +273,15 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Value'
+       *   display name: 'ValueDigest'
        */
-      value: $PropertyDef<'string', 'nullable', 'single'>;
+      valueDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValueType'
+       */
+      valueType: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DatomEntry';
     status: 'ACTIVE';

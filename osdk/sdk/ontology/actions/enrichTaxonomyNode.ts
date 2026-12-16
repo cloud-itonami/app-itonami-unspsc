@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enrichTaxonomyNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace enrichTaxonomyNode {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    enrichedAt: {
+      displayName: 'EnrichedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,20 +65,32 @@ export namespace enrichTaxonomyNode {
       nullable: false;
       type: 'string';
     };
+    nodeLabel: {
+      displayName: 'NodeLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     nodeLevel: {
       displayName: 'NodeLevel';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    nodeName: {
-      displayName: 'NodeName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     parentCode: {
       displayName: 'ParentCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,12 +110,16 @@ export namespace enrichTaxonomyNode {
   };
 
   /**
-   * Updates a taxonomy node with enriched metadata from the canonical UNSPSC taxonomy EDN resource.
+   * Applies the enrichment pipeline to a taxonomy node, updating its label, enrichment score, and enrichedAt timestamp based on the UNSPSC source catalog.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly enrichedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +131,15 @@ export namespace enrichTaxonomyNode {
 
     readonly nodeCode: ActionParam.PrimitiveType<'string'>;
 
+    readonly nodeLabel: ActionParam.PrimitiveType<'string'>;
+
     readonly nodeLevel: ActionParam.PrimitiveType<'integer'>;
 
-    readonly nodeName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly parentCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace enrichTaxonomyNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates a taxonomy node with enriched metadata from the canonical UNSPSC taxonomy EDN resource.
+     * Applies the enrichment pipeline to a taxonomy node, updating its label, enrichment score, and enrichedAt timestamp based on the UNSPSC source catalog.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enrichTaxonomyNode.Params,
@@ -132,29 +164,33 @@ export namespace enrichTaxonomyNode {
 }
 
 /**
- * Updates a taxonomy node with enriched metadata from the canonical UNSPSC taxonomy EDN resource.
+ * Applies the enrichment pipeline to a taxonomy node, updating its label, enrichment score, and enrichedAt timestamp based on the UNSPSC source catalog.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [enrichedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isLeaf]
  * @param {ActionParam.PrimitiveType<"string">} nodeCode
+ * @param {ActionParam.PrimitiveType<"string">} nodeLabel
  * @param {ActionParam.PrimitiveType<"integer">} nodeLevel
- * @param {ActionParam.PrimitiveType<"string">} nodeName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [parentCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enrichTaxonomyNode extends ActionDefinition<enrichTaxonomyNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enrichTaxonomyNode';
-    description: 'Updates a taxonomy node with enriched metadata from the canonical UNSPSC taxonomy EDN resource.';
+    description: 'Applies the enrichment pipeline to a taxonomy node, updating its label, enrichment score, and enrichedAt timestamp based on the UNSPSC source catalog.';
     displayName: 'Enrich Taxonomy Node';
     modifiedEntities: {
       TaxonomyNode: {

@@ -17,24 +17,40 @@ import type {
 
 export namespace OrganismRuntime {
   export type PropertyKeys =
+    | 'activeActorCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastHeartbeat'
-    | 'lifeState'
-    | 'organismGraphNodeId'
-    | 'reactLoopEnabled'
+    | 'isHealthy'
+    | 'lastHeartbeatAt'
+    | 'memoryPressure'
+    | 'ontologyVerificationState'
+    | 'reactCycleCount'
+    | 'repositoryAnchorId'
     | 'runtimeVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly runtimeActors: $SingleLinkAccessor<CommodityActor>;
+    readonly hostedActors: CommodityActor.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveActorCount'
+     */
+    readonly activeActorCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +84,39 @@ export namespace OrganismRuntime {
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeat'
+     *   display name: 'IsHealthy'
      */
-    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    readonly isHealthy: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LifeState'
+     *   display name: 'LastHeartbeatAt'
      */
-    readonly lifeState: $PropType['string'] | undefined;
+    readonly lastHeartbeatAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrganismGraphNodeId'
+     *   display name: 'MemoryPressure'
      */
-    readonly organismGraphNodeId: $PropType['string'] | undefined;
+    readonly memoryPressure: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReactLoopEnabled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reactLoopEnabled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReactCycleCount'
+     */
+    readonly reactCycleCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +165,8 @@ export interface OrganismRuntime extends $ObjectTypeDefinition {
     strictProps: OrganismRuntime.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OrganismRuntime';
-    description: 'The generic organism runtime (life cycle, organism graph, ReAct loop) provided by com-junkawasaki/kotodama, injected with UNSPSC domain data.';
-    displayName: 'Kotodama Organism Runtime';
+    description: 'The generic kotodama organism runtime instance that provides life-cycle management, organism graph traversal, and ReAct reasoning for commodity actors.';
+    displayName: 'Organism Runtime';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +174,30 @@ export interface OrganismRuntime extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      runtimeActors: $ObjectMetadata.Link<CommodityActor, false>;
+      hostedActors: $ObjectMetadata.Link<CommodityActor, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveActorCount'
+       */
+      activeActorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +231,39 @@ export interface OrganismRuntime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeat'
+       *   display name: 'IsHealthy'
        */
-      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LifeState'
+       *   display name: 'LastHeartbeatAt'
        */
-      lifeState: $PropertyDef<'string', 'nullable', 'single'>;
+      lastHeartbeatAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrganismGraphNodeId'
+       *   display name: 'MemoryPressure'
        */
-      organismGraphNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      memoryPressure: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReactLoopEnabled'
+       *   display name: 'OntologyVerificationState'
        */
-      reactLoopEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReactCycleCount'
+       */
+      reactCycleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
