@@ -17,36 +17,52 @@ import type {
 
 export namespace SegmentCapability {
   export type PropertyKeys =
-    | 'buildTimestamp'
-    | 'capabilityNamespace'
+    | 'avgLatencyMs'
+    | 'canonicalTargetId'
+    | 'capabilityName'
+    | 'capabilityVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBespoke'
-    | 'isCharterClean'
-    | 'segmentCode'
+    | 'invocationCount'
+    | 'isEnabled'
+    | 'lastInvokedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly capabilityActors: $SingleLinkAccessor<CommodityActor>;
+    readonly commodityActors: $SingleLinkAccessor<CommodityActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildTimestamp'
+     *   display name: 'AvgLatencyMs'
      */
-    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    readonly avgLatencyMs: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityNamespace'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilityNamespace: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapabilityName'
+     */
+    readonly capabilityName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapabilityVersion'
+     */
+    readonly capabilityVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +96,33 @@ export namespace SegmentCapability {
     /**
      *   property status: active
      *
-     *   display name: 'IsBespoke'
+     *   display name: 'InvocationCount'
      */
-    readonly isBespoke: $PropType['boolean'] | undefined;
+    readonly invocationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCharterClean'
+     *   display name: 'IsEnabled'
      */
-    readonly isCharterClean: $PropType['boolean'] | undefined;
+    readonly isEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SegmentCode'
+     *   display name: 'LastInvokedAt'
      */
-    readonly segmentCode: $PropType['string'] | undefined;
+    readonly lastInvokedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +165,8 @@ export interface SegmentCapability extends $ObjectTypeDefinition {
     strictProps: SegmentCapability.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SegmentCapability';
-    description: 'A bespoke capability library for a UNSPSC segment (33 of 36 segments have bespoke libraries; 33/33 charter-clean; 15/20/46 excluded by domain rules).';
-    displayName: 'Segment Capability Library';
+    description: 'A capability entry in the segment-capability library that defines what operations a commodity actor can perform for its UNSPSC segment.';
+    displayName: 'Segment Capability';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +174,13 @@ export interface SegmentCapability extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      capabilityActors: $ObjectMetadata.Link<CommodityActor, false>;
+      commodityActors: $ObjectMetadata.Link<CommodityActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +189,27 @@ export interface SegmentCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildTimestamp'
+       *   display name: 'AvgLatencyMs'
        */
-      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      avgLatencyMs: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityNamespace'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilityNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapabilityName'
+       */
+      capabilityName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapabilityVersion'
+       */
+      capabilityVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +243,33 @@ export interface SegmentCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBespoke'
+       *   display name: 'InvocationCount'
        */
-      isBespoke: $PropertyDef<'boolean', 'nullable', 'single'>;
+      invocationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCharterClean'
+       *   display name: 'IsEnabled'
        */
-      isCharterClean: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SegmentCode'
+       *   display name: 'LastInvokedAt'
        */
-      segmentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      lastInvokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

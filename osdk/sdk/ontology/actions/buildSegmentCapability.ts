@@ -11,14 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace buildSegmentCapability {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildTimestamp: {
-      displayName: 'BuildTimestamp';
+    avgLatencyMs: {
+      displayName: 'AvgLatencyMs';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
     };
-    capabilityNamespace: {
-      displayName: 'CapabilityNamespace';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capabilityName: {
+      displayName: 'CapabilityName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    capabilityVersion: {
+      displayName: 'CapabilityVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,22 +65,34 @@ export namespace buildSegmentCapability {
       nullable: false;
       type: 'string';
     };
-    isBespoke: {
-      displayName: 'IsBespoke';
+    invocationCount: {
+      displayName: 'InvocationCount';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
     };
-    isCharterClean: {
-      displayName: 'IsCharterClean';
+    isEnabled: {
+      displayName: 'IsEnabled';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    segmentCode: {
-      displayName: 'SegmentCode';
+    lastInvokedAt: {
+      displayName: 'LastInvokedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +110,16 @@ export namespace buildSegmentCapability {
   };
 
   /**
-   * Compiles or rebuilds the segment-capability library for a given UNSPSC segment, validating charter-clean compliance.
+   * Constructs or updates a segment-capability library entry for a given UNSPSC segment, defining the operations available to commodity actors in that segment.
    */
   export interface Params {
-    readonly buildTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly avgLatencyMs?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly capabilityNamespace: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capabilityName: ActionParam.PrimitiveType<'string'>;
+
+    readonly capabilityVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +131,15 @@ export namespace buildSegmentCapability {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBespoke?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly invocationCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly isCharterClean: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnabled: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly segmentCode: ActionParam.PrimitiveType<'string'>;
+    readonly lastInvokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace buildSegmentCapability {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compiles or rebuilds the segment-capability library for a given UNSPSC segment, validating charter-clean compliance.
+     * Constructs or updates a segment-capability library entry for a given UNSPSC segment, defining the operations available to commodity actors in that segment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: buildSegmentCapability.Params,
@@ -132,29 +164,33 @@ export namespace buildSegmentCapability {
 }
 
 /**
- * Compiles or rebuilds the segment-capability library for a given UNSPSC segment, validating charter-clean compliance.
+ * Constructs or updates a segment-capability library entry for a given UNSPSC segment, defining the operations available to commodity actors in that segment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [buildTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} capabilityNamespace
+ * @param {ActionParam.PrimitiveType<"double">} [avgLatencyMs]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} capabilityName
+ * @param {ActionParam.PrimitiveType<"string">} capabilityVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBespoke]
- * @param {ActionParam.PrimitiveType<"boolean">} isCharterClean
- * @param {ActionParam.PrimitiveType<"string">} segmentCode
+ * @param {ActionParam.PrimitiveType<"integer">} [invocationCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnabled
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastInvokedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface buildSegmentCapability extends ActionDefinition<buildSegmentCapability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'buildSegmentCapability';
-    description: 'Compiles or rebuilds the segment-capability library for a given UNSPSC segment, validating charter-clean compliance.';
+    description: 'Constructs or updates a segment-capability library entry for a given UNSPSC segment, defining the operations available to commodity actors in that segment.';
     displayName: 'Build Segment Capability';
     modifiedEntities: {
       SegmentCapability: {

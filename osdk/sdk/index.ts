@@ -14,6 +14,8 @@ export {
   CommodityActor,
   DatomEntry,
   FleetManifest,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   OrganismRuntime,
   SegmentCapability,
   TaxonomyNode,

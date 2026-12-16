@@ -1,11 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SegmentCapability } from './SegmentCapability.js';
 import type { TaxonomyNode } from './TaxonomyNode.js';
-import type { OrganismRuntime } from './OrganismRuntime.js';
+import type { SegmentCapability } from './SegmentCapability.js';
 import type { DatomEntry } from './DatomEntry.js';
 import type { FleetManifest } from './FleetManifest.js';
+import type { OrganismRuntime } from './OrganismRuntime.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,35 +23,40 @@ import type {
 
 export namespace CommodityActor {
   export type PropertyKeys =
-    | 'classCode'
+    | 'canonicalTargetId'
     | 'commodityName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'familyCode'
     | 'governanceStatus'
     | 'isLiving'
-    | 'segmentCode'
+    | 'lastEnrichedAt'
+    | 'ontologyVerificationState'
+    | 'organismRuntimeRef'
+    | 'repositoryAnchorId'
+    | 'segmentLevel'
     | 'unspscCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actorCapabilities: SegmentCapability.ObjectSet;
-    readonly actorDatomEntries: DatomEntry.ObjectSet;
-    readonly actorRuntimes: OrganismRuntime.ObjectSet;
-    readonly actorTaxonomyNodes: TaxonomyNode.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly datomEntries: DatomEntry.ObjectSet;
     readonly fleetManifests: $SingleLinkAccessor<FleetManifest>;
+    readonly organismRuntimes: $SingleLinkAccessor<OrganismRuntime>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly segmentCapabilities: SegmentCapability.ObjectSet;
+    readonly taxonomyNodes: TaxonomyNode.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClassCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly classCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,12 +90,6 @@ export namespace CommodityActor {
     /**
      *   property status: active
      *
-     *   display name: 'FamilyCode'
-     */
-    readonly familyCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -101,9 +102,33 @@ export namespace CommodityActor {
     /**
      *   property status: active
      *
-     *   display name: 'SegmentCode'
+     *   display name: 'LastEnrichedAt'
      */
-    readonly segmentCode: $PropType['string'] | undefined;
+    readonly lastEnrichedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrganismRuntimeRef'
+     */
+    readonly organismRuntimeRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SegmentLevel'
+     */
+    readonly segmentLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -152,8 +177,8 @@ export interface CommodityActor extends $ObjectTypeDefinition {
     strictProps: CommodityActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommodityActor';
-    description: 'A single UNSPSC commodity actor — one of 18,342 living actors formed by injecting a per-code data table and segment-capability library into the kotodama organism runtime.';
-    displayName: 'UNSpsc Commodity Actor';
+    description: 'A concrete UNSPSC commodity actor — the generic kotodama organism runtime injected with a per-code data table and segment-capability library. Each of the 18,342 UNSPSC codes instan';
+    displayName: 'Commodity Actor';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,17 +186,19 @@ export interface CommodityActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorCapabilities: $ObjectMetadata.Link<SegmentCapability, true>;
-      actorDatomEntries: $ObjectMetadata.Link<DatomEntry, true>;
-      actorRuntimes: $ObjectMetadata.Link<OrganismRuntime, true>;
-      actorTaxonomyNodes: $ObjectMetadata.Link<TaxonomyNode, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      datomEntries: $ObjectMetadata.Link<DatomEntry, true>;
       fleetManifests: $ObjectMetadata.Link<FleetManifest, false>;
+      organismRuntimes: $ObjectMetadata.Link<OrganismRuntime, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      segmentCapabilities: $ObjectMetadata.Link<SegmentCapability, true>;
+      taxonomyNodes: $ObjectMetadata.Link<TaxonomyNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,9 +207,9 @@ export interface CommodityActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClassCode'
+       *   display name: 'CanonicalTargetId'
        */
-      classCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,12 +243,6 @@ export interface CommodityActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FamilyCode'
-       */
-      familyCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -234,9 +255,33 @@ export interface CommodityActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SegmentCode'
+       *   display name: 'LastEnrichedAt'
        */
-      segmentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      lastEnrichedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrganismRuntimeRef'
+       */
+      organismRuntimeRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SegmentLevel'
+       */
+      segmentLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

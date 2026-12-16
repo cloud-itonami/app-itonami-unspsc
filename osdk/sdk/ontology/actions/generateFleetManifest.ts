@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateFleetManifest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorCount: {
+      displayName: 'ActorCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    checksum: {
+      displayName: 'Checksum';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    deployedActorCount: {
-      displayName: 'DeployedActorCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,22 +53,16 @@ export namespace generateFleetManifest {
       nullable: false;
       type: 'string';
     };
-    excludedSegmentCodes: {
-      displayName: 'ExcludedSegmentCodes';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    generatedTimestamp: {
-      displayName: 'GeneratedTimestamp';
+    generatedAt: {
+      displayName: 'GeneratedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -59,17 +71,29 @@ export namespace generateFleetManifest {
       nullable: false;
       type: 'string';
     };
+    isApproved: {
+      displayName: 'IsApproved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     manifestVersion: {
       displayName: 'ManifestVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    totalActorCount: {
-      displayName: 'TotalActorCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +110,36 @@ export namespace generateFleetManifest {
   };
 
   /**
-   * Generates a new fleet manifest enumerating all 18,342 commodity actors with their capability assignments and deployment status.
+   * Generates a new fleet manifest by scanning all living commodity actors, computing coverage ratio, and producing a deployment-ready manifest with checksum.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly actorCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly deployedActorCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checksum?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly excludedSegmentCodes?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly manifestVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalActorCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace generateFleetManifest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates a new fleet manifest enumerating all 18,342 commodity actors with their capability assignments and deployment status.
+     * Generates a new fleet manifest by scanning all living commodity actors, computing coverage ratio, and producing a deployment-ready manifest with checksum.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateFleetManifest.Params,
@@ -132,29 +164,33 @@ export namespace generateFleetManifest {
 }
 
 /**
- * Generates a new fleet manifest enumerating all 18,342 commodity actors with their capability assignments and deployment status.
+ * Generates a new fleet manifest by scanning all living commodity actors, computing coverage ratio, and producing a deployment-ready manifest with checksum.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} actorCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [checksum]
+ * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} deployedActorCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} [excludedSegmentCodes]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
  * @param {ActionParam.PrimitiveType<"string">} manifestVersion
- * @param {ActionParam.PrimitiveType<"integer">} totalActorCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateFleetManifest extends ActionDefinition<generateFleetManifest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateFleetManifest';
-    description: 'Generates a new fleet manifest enumerating all 18,342 commodity actors with their capability assignments and deployment status.';
+    description: 'Generates a new fleet manifest by scanning all living commodity actors, computing coverage ratio, and producing a deployment-ready manifest with checksum.';
     displayName: 'Generate Fleet Manifest';
     modifiedEntities: {
       FleetManifest: {

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-unspsc")
   (:iri-base "https://itonami.cloud/ns/unspsc-commodity-actor#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :unspsc-commodity-actor/CommodityActor
     (:extends [:kotoba/Resource])
-    (:implements [:unspsc-commodity-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :unspsc-commodity-actor/entityId)
-    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/unspscCode :unspsc-commodity-actor/segmentCode :unspsc-commodity-actor/familyCode :unspsc-commodity-actor/classCode :unspsc-commodity-actor/commodityName :unspsc-commodity-actor/isLiving])
-    (:invariant "Every CommodityActor must have exactly one SegmentCapability and exactly one TaxonomyNode at commodity level; isLiving must be true only whe")
-    (:meaning "governs the lifecycle of a UNSPSC commodity actor"))
-
-  (class :unspsc-commodity-actor/SegmentCapability
-    (:extends [:kotoba/Resource])
-    (:implements [:unspsc-commodity-actor/DomainGovernedArtifact])
-    (:primary-key :unspsc-commodity-actor/entityId)
-    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/segmentCode :unspsc-commodity-actor/capabilityNamespace :unspsc-commodity-actor/isCharterClean :unspsc-commodity-actor/isBespoke :unspsc-commodity-actor/buildTimestamp])
-    (:invariant "A SegmentCapability with isBespoke=true must have isCharterClean=true; segments 15, 20, and 46 must never have bespoke capabilities.")
-    (:meaning "governs the capability library for a UNSPSC segment"))
+    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/unspscCode :unspsc-commodity-actor/commodityName :unspsc-commodity-actor/segmentLevel :unspsc-commodity-actor/isLiving :unspsc-commodity-actor/lastEnrichedAt :unspsc-commodity-actor/organismRuntimeRef])
+    (:invariant "A commodity actor must have at least one valid TaxonomyNode link and at least one enabled SegmentCapability before transitioning to isLiving")
+    (:meaning "Governs the life-cycle states of a UNSPSC commodity actor from instantiation through enrichment to archival."))
 
   (class :unspsc-commodity-actor/TaxonomyNode
     (:extends [:kotoba/Resource])
-    (:implements [:unspsc-commodity-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :unspsc-commodity-actor/entityId)
-    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/nodeCode :unspsc-commodity-actor/nodeLevel :unspsc-commodity-actor/nodeName :unspsc-commodity-actor/parentCode :unspsc-commodity-actor/isLeaf])
-    (:invariant "Every TaxonomyNode with nodeLevel > 1 must have a non-null parentCode that resolves to an existing TaxonomyNode; leaf nodes must have nodeLe")
-    (:meaning "governs the hierarchical UNSPSC taxonomy structure"))
+    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/nodeCode :unspsc-commodity-actor/nodeLabel :unspsc-commodity-actor/nodeLevel :unspsc-commodity-actor/parentCode :unspsc-commodity-actor/isLeaf :unspsc-commodity-actor/enrichedAt])
+    (:invariant "Every TaxonomyNode with nodeLevel > 1 must have a parentCode that resolves to an existing TaxonomyNode with nodeLevel = parentCode.nodeLevel")
+    (:meaning "Ensures the UNSPSC taxonomy tree maintains valid parentage and level consistency across all nodes."))
 
-  (class :unspsc-commodity-actor/OrganismRuntime
+  (class :unspsc-commodity-actor/SegmentCapability
     (:extends [:kotoba/Resource])
-    (:implements [:unspsc-commodity-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :unspsc-commodity-actor/entityId)
-    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/runtimeVersion :unspsc-commodity-actor/reactLoopEnabled :unspsc-commodity-actor/organismGraphNodeId :unspsc-commodity-actor/lifeState :unspsc-commodity-actor/lastHeartbeat])
-    (:invariant "DatomEntry.asOfTimestamp must be monotonically non-decreasing per subjectDid; once isValid is set to false, no new valid entry may assert th")
-    (:meaning "governs the immutable as-of state log"))
+    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/capabilityName :unspsc-commodity-actor/capabilityVersion :unspsc-commodity-actor/isEnabled :unspsc-commodity-actor/invocationCount :unspsc-commodity-actor/lastInvokedAt :unspsc-commodity-actor/avgLatencyMs])
+    (:invariant "For any subjectDid, all DatomEntry records with isValid=true must have txTime values that are strictly non-decreasing, and no two valid entr")
+    (:meaning "Guarantees that the kotoba Datom log maintains monotonic transaction ordering and as-of correctness."))
 
   (class :unspsc-commodity-actor/DatomEntry
     (:extends [:kotoba/Resource])
-    (:implements [:unspsc-commodity-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :unspsc-commodity-actor/entityId)
-    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/subjectDid :unspsc-commodity-actor/attribute :unspsc-commodity-actor/value :unspsc-commodity-actor/asOfTimestamp :unspsc-commodity-actor/isValid])
-    (:invariant "FleetManifest.totalActorCount must equal 18342; deployedActorCount must be <= totalActorCount; excludedSegmentCodes must only contain codes")
-    (:meaning "governs fleet-level deployment tracking"))
+    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/subjectDid :unspsc-commodity-actor/attributeName :unspsc-commodity-actor/valueType :unspsc-commodity-actor/valueDigest :unspsc-commodity-actor/txTime :unspsc-commodity-actor/isValid])
+    (:invariant "A FleetManifest with isApproved=true must have a coverageRatio >= 0.95 and actorCount equal to the count of CommodityActor instances with is")
+    (:meaning "Controls the approval workflow for fleet manifests before they can be used for deployment."))
 
   (class :unspsc-commodity-actor/FleetManifest
     (:extends [:kotoba/Resource])
-    (:implements [:unspsc-commodity-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :unspsc-commodity-actor/entityId)
-    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/manifestVersion :unspsc-commodity-actor/totalActorCount :unspsc-commodity-actor/deployedActorCount :unspsc-commodity-actor/excludedSegmentCodes :unspsc-commodity-actor/generatedTimestamp])
+    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/manifestVersion :unspsc-commodity-actor/actorCount :unspsc-commodity-actor/generatedAt :unspsc-commodity-actor/coverageRatio :unspsc-commodity-actor/isApproved :unspsc-commodity-actor/checksum])
+    (:invariant "An OrganismRuntime with isHealthy=false must have memoryPressure > 0.85 or lastHeartbeatAt older than 60 seconds from the current evaluation")
+    (:meaning "Monitors the health and resource state of the kotodama organism runtime hosting commodity actors."))
+
+  (class :unspsc-commodity-actor/OrganismRuntime
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :unspsc-commodity-actor/entityId)
+    (:required [:unspsc-commodity-actor/entityId :unspsc-commodity-actor/runtimeVersion :unspsc-commodity-actor/activeActorCount :unspsc-commodity-actor/reactCycleCount :unspsc-commodity-actor/lastHeartbeatAt :unspsc-commodity-actor/isHealthy :unspsc-commodity-actor/memoryPressure])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A manifest describing the full fleet of 18,342 commodity actors, their capability assignments, and deployment status."))
+    (:meaning "The generic kotodama organism runtime instance that provides life-cycle management, organism graph traversal, and ReAct reasoning for commodity actors."))
 
-  (relation :unspsc-commodity-actor/hasSegmentCapability
-    (:from :unspsc-commodity-actor/CommodityActor)
-    (:to :unspsc-commodity-actor/SegmentCapability)
-    (:foreign-key :unspsc-commodity-actor/entityId))
-
-  (relation :unspsc-commodity-actor/hasTaxonomyNode
+  (relation :unspsc-commodity-actor/commodityActorHasTaxonomyNode
     (:from :unspsc-commodity-actor/CommodityActor)
     (:to :unspsc-commodity-actor/TaxonomyNode)
     (:foreign-key :unspsc-commodity-actor/entityId))
 
-  (relation :unspsc-commodity-actor/runsOnRuntime
+  (relation :unspsc-commodity-actor/commodityActorHasSegmentCapability
     (:from :unspsc-commodity-actor/CommodityActor)
-    (:to :unspsc-commodity-actor/OrganismRuntime)
+    (:to :unspsc-commodity-actor/SegmentCapability)
     (:foreign-key :unspsc-commodity-actor/entityId))
 
-  (relation :unspsc-commodity-actor/recordedInDatom
+  (relation :unspsc-commodity-actor/commodityActorHasDatomHistory
     (:from :unspsc-commodity-actor/CommodityActor)
     (:to :unspsc-commodity-actor/DatomEntry)
     (:foreign-key :unspsc-commodity-actor/entityId))
 
-  (relation :unspsc-commodity-actor/listsActorInFleet
+  (relation :unspsc-commodity-actor/fleetManifestCoversCommodityActors
     (:from :unspsc-commodity-actor/FleetManifest)
     (:to :unspsc-commodity-actor/CommodityActor)
     (:foreign-key :unspsc-commodity-actor/entityId))
 
-  (action :unspsc-commodity-actor/instantiate-commodity-actor
-    (:target :unspsc-commodity-actor/CommodityActor)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new commodity actor by injecting a per-code data table and segment-capability library into the kotodama organism runtime, marking it as living."))
+  (relation :unspsc-commodity-actor/organismRuntimeHostsCommodityActors
+    (:from :unspsc-commodity-actor/OrganismRuntime)
+    (:to :unspsc-commodity-actor/CommodityActor)
+    (:foreign-key :unspsc-commodity-actor/entityId))
 
-  (action :unspsc-commodity-actor/build-segment-capability
-    (:target :unspsc-commodity-actor/SegmentCapability)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Compiles or rebuilds the segment-capability library for a given UNSPSC segment, validating charter-clean compliance."))
+  (cross-relation :unspsc-commodity-actor/unspscCommodityActorToRepositoryAnchor
+    (:from :unspsc-commodity-actor/CommodityActor)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :unspsc-commodity-actor/repositoryAnchorId))
+
+  (cross-relation :unspsc-commodity-actor/unspscCommodityActorToCanonicalParent
+    (:from :unspsc-commodity-actor/CommodityActor)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :unspsc-commodity-actor/canonicalTargetId))
 
   (action :unspsc-commodity-actor/enrich-taxonomy-node
     (:target :unspsc-commodity-actor/TaxonomyNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates a taxonomy node with enriched metadata from the canonical UNSPSC taxonomy EDN resource."))
+    (:meaning "Applies the enrichment pipeline to a taxonomy node, updating its label, enrichment score, and enrichedAt timestamp based on the UNSPSC source catalog."))
 
-  (action :unspsc-commodity-actor/archive-datom-entry
-    (:target :unspsc-commodity-actor/DatomEntry)
+  (action :unspsc-commodity-actor/build-segment-capability
+    (:target :unspsc-commodity-actor/SegmentCapability)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Retracts a Datom log entry by setting isValid to false, preserving the as-of history."))
+    (:meaning "Constructs or updates a segment-capability library entry for a given UNSPSC segment, defining the operations available to commodity actors in that segment."))
 
   (action :unspsc-commodity-actor/generate-fleet-manifest
     (:target :unspsc-commodity-actor/FleetManifest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generates a new fleet manifest enumerating all 18,342 commodity actors with their capability assignments and deployment status."))
+    (:meaning "Generates a new fleet manifest by scanning all living commodity actors, computing coverage ratio, and producing a deployment-ready manifest with checksum."))
+
+  (action :unspsc-commodity-actor/instantiate-commodity-actor
+    (:target :unspsc-commodity-actor/CommodityActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new commodity actor instance for a given UNSPSC code by binding the kotodama organism runtime with the per-code data table and segment-capability library."))
+
+  (action :unspsc-commodity-actor/archive-datom-entry
+    (:target :unspsc-commodity-actor/DatomEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a datom entry as retracted (isValid=false) in the kotoba Datom log, preserving the as-of temporal history while deactivating the record."))
 
 )
